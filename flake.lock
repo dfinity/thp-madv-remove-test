@@ -26,6 +26,19 @@
         "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/snapshot/linux-4b94c18d15199658f1a86231663e97d3cc12d8de.tar.gz"
       }
     },
+    "linux_6_17_0_src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1759095562,
+        "narHash": "sha256-FD/s21uWF2fJQi9Jnyns4rKxU5jKsSXT+rFiFgAJGeo=",
+        "type": "tarball",
+        "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/snapshot/linux-6.17.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/snapshot/linux-6.17.tar.gz"
+      }
+    },
     "linux_7_0_rc1_src": {
       "flake": false,
       "locked": {
@@ -58,6 +71,7 @@
       "inputs": {
         "linux_6_14_first_bad_7460b470a131_src": "linux_6_14_first_bad_7460b470a131_src",
         "linux_6_14_last_good_4b94c18d1519_src": "linux_6_14_last_good_4b94c18d1519_src",
+        "linux_6_17_0_src": "linux_6_17_0_src",
         "linux_7_0_rc1_src": "linux_7_0_rc1_src",
         "nixpkgs": "nixpkgs"
       }
