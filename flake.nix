@@ -19,6 +19,13 @@
       url = "https://git.kernel.org/torvalds/t/linux-7.0-rc1.tar.gz";
       flake = false;
     };
+
+    # Ubuntu 6.17.0-20-generic is based on upstream Linux 6.17.0
+    # (the Ubuntu patches in linux_6.17.0-20.20.diff.gz are packaging/config only).
+    linux_6_17_0_src = {
+      url = "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/snapshot/linux-6.17.tar.gz";
+      flake = false;
+    };
   };
 
   outputs =
@@ -28,6 +35,7 @@
       linux_6_14_last_good_4b94c18d1519_src,
       linux_6_14_first_bad_7460b470a131_src,
       linux_7_0_rc1_src,
+      linux_6_17_0_src,
     }:
     let
       system = "x86_64-linux";
@@ -66,11 +74,13 @@
       linux_6_14_last_good_4b94c18d1519 = buildLinux linux_6_14_last_good_4b94c18d1519_src;
       linux_6_14_first_bad_7460b470a131 = buildLinux linux_6_14_first_bad_7460b470a131_src;
       linux_7_0_rc1 = buildLinux linux_7_0_rc1_src;
+      linux_6_17_0 = buildLinux linux_6_17_0_src;
       linux_HEAD = buildLinux ./linux;
 
       linuxPackages_6_14_last_good_4b94c18d1519 = pkgs.linuxPackagesFor linux_6_14_last_good_4b94c18d1519;
       linuxPackages_6_14_first_bad_7460b470a131 = pkgs.linuxPackagesFor linux_6_14_first_bad_7460b470a131;
       linuxPackages_7_0_rc1 = pkgs.linuxPackagesFor linux_7_0_rc1;
+      linuxPackages_6_17_0 = pkgs.linuxPackagesFor linux_6_17_0;
       linuxPackages_HEAD = pkgs.linuxPackagesFor linux_HEAD;
 
       inherit (self.packages.${system}) thp-madv-remove-test;
@@ -117,6 +127,7 @@
           linux_6_14_last_good_4b94c18d1519
           linux_6_14_first_bad_7460b470a131
           linux_7_0_rc1
+          linux_6_17_0
           linux_HEAD
           ;
 
@@ -141,6 +152,7 @@
         test_kernel_6_14_last_good_4b94c18d1519 = test linuxPackages_6_14_last_good_4b94c18d1519;
         test_kernel_6_14_first_bad_7460b470a131 = test linuxPackages_6_14_first_bad_7460b470a131;
         test_kernel_7_0_rc1 = test linuxPackages_7_0_rc1;
+        test_kernel_6_17_0 = test linuxPackages_6_17_0;
         test_kernel_HEAD = test linuxPackages_HEAD;
       };
     };
